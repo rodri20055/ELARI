@@ -6,6 +6,8 @@
   <title>Credit · ELARI</title>
   <link rel="stylesheet" href="elari.css">
   <script defer src="elari.js"></script>
+  <link rel="stylesheet" href="credito.css?v=3">
+  <script defer src="credito.js?v=3"></script>
 </head>
 <body id="topo" class="inner navigator">
 <a class="skip" href="#conteudo">Skip to content</a>
@@ -22,18 +24,48 @@
   </nav>
   <div class="langs"><a href="credito.html">PT</a> | <a href="credit.html" aria-current="page">EN</a></div>
 </header>
-<main id="conteudo">
-  <section id="navigator">
-    <i>Credit</i>
-    <h1>Plan your investment</h1>
-    <div class="options">
-      <details><summary>Buy a home</summary><p>Choose your location, budget and essential features, such as a lift or step-free access.</p></details>
-      <details><summary>Invest</summary><p>Define your timeframe and purpose. Consider letting, resale, personal use or tourism.</p></details>
-      <details><summary>Renovate</summary><p>List the rooms, approximate floor area, budget and priorities for your renovation.</p></details>
-      <details><summary>Estimate or transfer a mortgage</summary><p>The calculator is in preparation. To compare scenarios, gather the loan amount, term and interest rate.</p></details>
-    </div>
-  <div class="next"><a class="action" href="contact.html">Contact →</a></div></section>
-</main>
+<main id="conteudo" class="loans">
+ <div class="loan-head"><small>Credit · ELARI</small>
+ <h1>Loan calculator</h1>
+ <p>Adjust the figures to see how interest rates affect your monthly payment. No registration required.</p></div>
+ <div class="goals" role="group" aria-label="Goal"><button aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7"/></svg>Buy a home</button><button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h14v6H4zM18 6h3v6l-10 2v3M10 17h2v5h-2z"/></svg>Finance renovations</button><button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg>Switch mortgages</button></div>
+ <section class="calculator">
+ <div class="parameters"><div class="param-title"><h2>Your scenario</h2><button id="restart" type="button">Reset values</button></div>
+ <div class="numbers"><div class="parameter"><label>Property price<span><input id="price" type="number" step="0.01" min="1" max="100000000" value="200000" required>€</span></label><input type="range" aria-label="Property price" data-for="price"></div>
+<div class="parameter"><label>Own funds<span><input id="cash" type="number" step="0.01" min="0" max="100000000" value="40000" required>€</span></label><input type="range" aria-label="Own funds" data-for="cash"></div>
+<div class="parameter"><label>Term<span><input id="years" type="number" step="1" min="1" max="50" value="30" required>years</span></label><input type="range" aria-label="Term" data-for="years"></div>
+<div class="parameter"><label>Nominal annual rate<span><input id="rate" type="number" step="0.01" min="0" max="100" value="3.5" required>%</span></label><input type="range" aria-label="Nominal annual rate" data-for="rate"></div>
+</div>
+ <p id="issue" role="alert"></p>
+ <small>Example values. The rate shown is not a bank offer.</small></div>
+ <div class="estimate" aria-live="polite"><div class="hero-price"><div><span id="monthlyTitle">
+ Estimated monthly payment</span><strong id="monthly">—</strong></div>
+ <button class="ring" aria-label="Toggle principal and interest shares"><span id="share"></span></button></div>
+ <div class="breakdown">
+ <div>Principal<b id="capital"></b></div>
+ <div>Interest<b id="interest"></b></div>
+ <div>Total<b id="total"></b></div></div>
+ <label class="stress">Rate increase<select id="shock"><option value=".5">+0.5 pp</option><option value="1" selected>+1 pp</option><option value="2">+2 pp</option></select></label>
+ <div class="comparison"><div><span id="baseLabel"></span><b id="original">—</b></div><div><span id="highLabel"></span><b id="raised">—</b></div></div>
+ <p><span id="change"></span><b id="delta"></b></p>
+ <div id="differences" hidden><p>Annual difference<b id="annual"></b></p>
+ <p>Remaining term difference<b id="remaining"></b></p>
+ <small>Alternative minus current loan, with identical principal and term. Negative amounts mean lower payments. Transfer costs excluded.</small></div>
+ <button class="action" type="button" aria-controls="pedido" aria-expanded="false">Tell us about your project →</button>
+ </div>
+ <small class="method">pp = percentage points. Illustrative estimate based on equal monthly principal and interest payments. Each scenario assumes a constant rate over the full term. Excludes insurance, taxes and fees. This is not a credit offer or approval.</small>
+ </section>
+ <div class="trust">No registration · Free simulation · No obligation</div>
+ <section id="pedido" hidden tabindex="-1"><div><h2>Your project</h2>
+ <p>Choose the reason for your enquiry and the details you wish to share. This step is optional.</p>
+ <p>Local preview. Use fictional details. The site does not store or send this information.</p></div>
+ <div class="wizard"><small id="stage"></small>
+ <div class="numbers step"><label>Name<input autocomplete="off"></label><label>Phone or email<input autocomplete="off"></label></div>
+ <div class="numbers step" hidden><label>Goal<input id="goalText" readonly></label><label>Location<input autocomplete="off"></label><label>Approximate budget (€)<input autocomplete="off"></label><label>Target timeframe<input autocomplete="off"></label></div>
+ <div class="step" hidden><h3>Enquiry summary</h3><div id="recap"></div>
+ <p>Preview complete. No enquiry has been sent.</p></div>
+ <div class="steps"><button id="back">Back</button><button class="action" id="next"></button></div></div></section>
+<section class="faq"><h2>Frequently asked questions</h2><div><details><summary>What does the payment include?</summary><p>Principal and interest only. Insurance, fees and taxes are excluded.</p></details><details><summary>What does a rate increase mean?</summary><p>This is a hypothetical scenario. A one percentage point rise takes a nominal rate of 3.5% to 4.5%.</p></details><details><summary>How do I compare mortgages?</summary><p>Enter your outstanding balance, remaining term and both rates. Also compare the APR, total amount payable and switching costs.</p></details><details><summary>Do I have to share my contact details?</summary><p>No. You can calculate anonymously. This preview does not send enquiries.</p></details></div></section></main>
 <aside class="invite">
   <div><h2>Planning to buy a home?</h2><p>Tell us about your plans without sharing financial details.</p></div>
   <a class="action" href="contact.html">Talk to us →</a>

@@ -6,6 +6,8 @@
   <title>Crédito · ELARI</title>
   <link rel="stylesheet" href="elari.css">
   <script defer src="elari.js"></script>
+  <link rel="stylesheet" href="credito.css?v=3">
+  <script defer src="credito.js?v=3"></script>
 </head>
 <body id="topo" class="inner navigator">
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
@@ -22,18 +24,48 @@
   </nav>
   <div class="langs"><a href="credito.html" aria-current="page">PT</a> | <a href="credit.html">EN</a></div>
 </header>
-<main id="conteudo">
-  <section id="navigator">
-    <i>Crédito</i>
-    <h1>Planeie o seu investimento</h1>
-    <div class="options">
-      <details><summary>Comprar casa</summary><p>Defina a zona, o orçamento e as características essenciais, como elevador ou entrada sem degraus.</p></details>
-      <details><summary>Investir</summary><p>Escolha o objetivo do investimento e o prazo que tem em mente. Considere arrendamento, revenda, uso próprio ou turismo.</p></details>
-      <details><summary>Remodelar</summary><p>Identifique as divisões a remodelar, a área aproximada, o orçamento e as prioridades da obra.</p></details>
-      <details><summary>Simular ou transferir crédito</summary><p>O simulador está em preparação. Para comparar cenários, reúna o capital a financiar, o prazo e a taxa de juro.</p></details>
-    </div>
-  <div class="next"><a class="action" href="contactos.html">Contactos →</a></div></section>
-</main>
+<main id="conteudo" class="loans">
+ <div class="loan-head"><small>Crédito · ELARI</small>
+ <h1>Simulador de crédito</h1>
+ <p>Ajuste os valores e veja como a taxa de juro influencia a prestação mensal. Sem registo.</p></div>
+ <div class="goals" role="group" aria-label="Objetivo"><button aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7"/></svg>Comprar casa</button><button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h14v6H4zM18 6h3v6l-10 2v3M10 17h2v5h-2z"/></svg>Financiar obras</button><button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg>Transferir crédito</button></div>
+ <section class="calculator">
+ <div class="parameters"><div class="param-title"><h2>A sua simulação</h2><button id="restart" type="button">Repor valores</button></div>
+ <div class="numbers"><div class="parameter"><label>Valor do imóvel<span><input id="price" type="number" step="0.01" min="1" max="100000000" value="200000" required>€</span></label><input type="range" aria-label="Valor do imóvel" data-for="price"></div>
+<div class="parameter"><label>Capital próprio<span><input id="cash" type="number" step="0.01" min="0" max="100000000" value="40000" required>€</span></label><input type="range" aria-label="Capital próprio" data-for="cash"></div>
+<div class="parameter"><label>Prazo<span><input id="years" type="number" step="1" min="1" max="50" value="30" required>anos</span></label><input type="range" aria-label="Prazo" data-for="years"></div>
+<div class="parameter"><label>Taxa anual nominal (TAN)<span><input id="rate" type="number" step="0.01" min="0" max="100" value="3.5" required>%</span></label><input type="range" aria-label="Taxa anual nominal (TAN)" data-for="rate"></div>
+</div>
+ <p id="issue" role="alert"></p>
+ <small>Valores de exemplo. A taxa indicada não é uma oferta bancária.</small></div>
+ <div class="estimate" aria-live="polite"><div class="hero-price"><div><span id="monthlyTitle">
+ Prestação mensal estimada</span><strong id="monthly">—</strong></div>
+ <button class="ring" aria-label="Alternar percentagem de capital e juros"><span id="share"></span></button></div>
+ <div class="breakdown">
+ <div>Capital<b id="capital"></b></div>
+ <div>Juros<b id="interest"></b></div>
+ <div>Total<b id="total"></b></div></div>
+ <label class="stress">Subida da taxa<select id="shock"><option value=".5">+0,5 pp</option><option value="1" selected>+1 pp</option><option value="2">+2 pp</option></select></label>
+ <div class="comparison"><div><span id="baseLabel"></span><b id="original">—</b></div><div><span id="highLabel"></span><b id="raised">—</b></div></div>
+ <p><span id="change"></span><b id="delta"></b></p>
+ <div id="differences" hidden><p>Diferença anual<b id="annual"></b></p>
+ <p>Diferença no prazo restante<b id="remaining"></b></p>
+ <small>Alternativa menos crédito atual, com o mesmo prazo e capital. Valores negativos indicam prestações mais baixas. Exclui custos de transferência.</small></div>
+ <button class="action" type="button" aria-controls="pedido" aria-expanded="false">Fale-nos sobre o seu projeto →</button>
+ </div>
+ <small class="method">pp = pontos percentuais. Simulação informativa com prestações mensais constantes de capital e juros. Cada cenário mantém a mesma taxa durante todo o prazo. Exclui seguros, impostos e comissões. Não constitui proposta nem aprovação de crédito.</small>
+ </section>
+ <div class="trust">Sem registo · Simulação gratuita · Sem compromisso</div>
+ <section id="pedido" hidden tabindex="-1"><div><h2>O seu projeto</h2>
+ <p>Indique o objetivo do contacto e os detalhes que gostaria de partilhar. Este passo é facultativo.</p>
+ <p>Pré-visualização local. Use dados fictícios. O site não guarda nem envia os dados.</p></div>
+ <div class="wizard"><small id="stage"></small>
+ <div class="numbers step"><label>Nome<input autocomplete="off"></label><label>Telefone ou email<input autocomplete="off"></label></div>
+ <div class="numbers step" hidden><label>Objetivo<input id="goalText" readonly></label><label>Localização<input autocomplete="off"></label><label>Orçamento aproximado (€)<input autocomplete="off"></label><label>Prazo pretendido<input autocomplete="off"></label></div>
+ <div class="step" hidden><h3>Resumo do pedido</h3><div id="recap"></div>
+ <p>Demonstração concluída. Nenhum pedido foi enviado.</p></div>
+ <div class="steps"><button id="back">Voltar</button><button class="action" id="next"></button></div></div></section>
+<section class="faq"><h2>Perguntas frequentes</h2><div><details><summary>O que inclui a prestação?</summary><p>Capital e juros. Seguros, comissões e impostos ficam fora da estimativa.</p></details><details><summary>O que significa a subida da taxa?</summary><p>É um cenário hipotético. Por exemplo, uma subida de 1 ponto percentual transforma uma TAN de 3,5% em 4,5%.</p></details><details><summary>Como comparo uma transferência?</summary><p>Indique o capital em dívida, o prazo restante e as duas taxas. Para avaliar o custo global, compare também a TAEG, o MTIC e os custos de transferência.</p></details><details><summary>Tenho de deixar o meu contacto?</summary><p>Não. Pode simular sem se identificar. Nesta demonstração o pedido não é enviado.</p></details></div></section></main>
 <aside class="invite">
   <div><h2>Está a planear comprar casa?</h2><p>Fale connosco sobre os seus planos, sem enviar dados financeiros.</p></div>
   <a class="action" href="contactos.html">Fale connosco →</a>

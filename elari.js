@@ -28,12 +28,21 @@ document.addEventListener('focusin', event => {
 });
 window.matchMedia('(max-width: 65rem)').addEventListener('change', () => setOpen(false));
 
-function revealArea() {
-  const area = document.getElementById(location.hash.slice(1));
-  if (area?.matches('.cards details')) area.open = true;
+const slider = document.querySelector('.compare input');
+if (slider) {
+  const update = () => slider.parentElement.style.setProperty('--split', slider.value + '%');
+  slider.addEventListener('input', update);
+  update();
 }
-window.addEventListener('hashchange', revealArea);
-revealArea();
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('arrived');
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.discipline').forEach(section => observer.observe(section));
+}
 
 document.querySelectorAll('.fine button').forEach(button => {
   button.addEventListener('click', () => {
